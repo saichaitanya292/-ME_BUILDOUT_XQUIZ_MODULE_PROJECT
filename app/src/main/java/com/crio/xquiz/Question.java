@@ -1,10 +1,15 @@
 package com.crio.xquiz;
 import java.util.*;
 
-public class Question{
+public class Question {
     //TODO: Define the variable to store the question text
     //TODO: Define the variable to store the answer text
     //TODO: Define the variable to store the list of text choices
+    String questionText;
+    String answer;
+    List<String> choices;
+
+    
 
     // TODO: Create the Question class constructor 
     // use the  signature :  public Question(String questionText, List<String> choices, String answer)
@@ -36,6 +41,53 @@ public class Question{
         // Else:  return False.
 
 
+
+
+             
+        public Question(String questionText, List<String> choices, String answer){
+                if(questionText==null || questionText.isEmpty()){
+                        System.out.println("Question text cannot be null or empty!");
+                }else if(choices==null || choices.isEmpty()){
+                        System.out.println("Choices cannot be null or empty!");
+                }else if(answer==null || answer.isEmpty()){
+                        System.out.println("Answer cannot be null or empty!");
+                }else if(answer!=null && answer!=""){
+                        int a=0;
+                        for(String choice:choices){
+                                if (choice==answer){
+                                a=1;
+                                }
+                                }if(a==0){
+                                System.out.println("Answer is not present among the choices!");
+                                }else{
+                                        this.questionText=questionText;
+                                        this.answer=answer;
+                                        this.choices=choices;
+                                }
+                        
+                }
+        }      
+
+
+
+public String getQuestionText() {
+        return questionText;
+}
+
+
+
+public String getAnswer() {
+        return answer;
+}
+
+
+
+public List<String> getChoices() {
+        return choices;
+}
+
+
+
 public void display(){
     System.out.println(getQuestionText());
     for(int i = 0; i < choices.size(); i++){
@@ -44,5 +96,12 @@ public void display(){
     }
 }
 
+
+public boolean checkAnswer(String answer){
+        return answer.equals(this.answer);
 }
+
+
+}
+
 
